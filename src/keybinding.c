@@ -149,6 +149,7 @@ key_unbind_action(int action, int key)
 
     // Reset bindings for this action
     memset(&bind->keys, 0, sizeof(int) * MAX_BINDINGS);
+    bind->bindcnt = 0;
 
     // Add all bindings but the unbinded
     for (i=0; i < tmp.bindcnt; i++) {
