@@ -22,18 +22,25 @@
 /**
  * @file test_018.c
  *
- * Unit tests for removing keybindings (key_unbind_action), as done by
- * the unbind lines of sngreprc.
+ * Unit tests for the default keybindings and for removing keybindings
+ * (key_unbind_action), as done by the unbind lines of sngreprc.
  */
 #include "config.h"
 #include <assert.h>
 #include "../src/keybinding.h"
+#include "../src/setting.h"
 #include "../src/curses/ui_manager.h"
 
 int
 main(void)
 {
     key_binding_t *bind;
+
+    // Actions with a single key show it in the alternative footer hints
+    setting_set_value(SETTING_ALTKEY_HINT, "on");
+    assert(key_action_key(ACTION_CLEAR_CALLS_SOFT) == KEY_F(9));
+    assert(key_action_key(ACTION_HPPAGE) == KEY_CTRL('U'));
+    setting_set_value(SETTING_ALTKEY_HINT, "off");
 
     // Removing one key keeps the other keys of the action
     key_unbind_action(ACTION_SHOW_HELP, 'h');
