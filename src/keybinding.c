@@ -47,7 +47,7 @@ key_binding_t bindings[ACTION_SENTINEL] = {
    { ACTION_NPAGE,          "npage",        { KEY_NPAGE, KEY_CTRL('F') }, 2 },
    { ACTION_PPAGE,          "ppage",        { KEY_PPAGE, KEY_CTRL('B') }, 2 },
    { ACTION_HNPAGE,         "hnpage",       { KEY_CTRL('D') }, 1 },
-   { ACTION_HPPAGE,         "hppage",       { KEY_CTRL('U') }, 2 },
+   { ACTION_HPPAGE,         "hppage",       { KEY_CTRL('U') }, 1 },
    { ACTION_BEGIN,          "begin",        { KEY_HOME, KEY_CTRL('A') }, 2 },
    { ACTION_END,            "end",          { KEY_END, KEY_CTRL('E') }, 2 },
    { ACTION_PREV_FIELD,     "pfield",       { KEY_UP }, 1 },
@@ -55,7 +55,7 @@ key_binding_t bindings[ACTION_SENTINEL] = {
    { ACTION_RESIZE_SCREEN,  "",             { KEY_RESIZE }, 1 },
    { ACTION_CLEAR,          "clear",        { KEY_CTRL('U'), KEY_CTRL('W')}, 2 },
    { ACTION_CLEAR_CALLS,    "clearcalls",   { KEY_F(5), KEY_CTRL('L')}, 2 },
-   { ACTION_CLEAR_CALLS_SOFT, "clearcallssoft", {KEY_F(9)}, 2 },
+   { ACTION_CLEAR_CALLS_SOFT, "clearcallssoft", {KEY_F(9)}, 1 },
    { ACTION_TOGGLE_SYNTAX,  "togglesyntax", { KEY_F(8), 'C' }, 2 },
    { ACTION_CYCLE_COLOR,    "colormode",    { 'c' }, 1 },
    { ACTION_COMPRESS,       "compress",     { 's' }, 1 },
@@ -149,6 +149,7 @@ key_unbind_action(int action, int key)
 
     // Reset bindings for this action
     memset(&bind->keys, 0, sizeof(int) * MAX_BINDINGS);
+    bind->bindcnt = 0;
 
     // Add all bindings but the unbinded
     for (i=0; i < tmp.bindcnt; i++) {
