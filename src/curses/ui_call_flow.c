@@ -582,7 +582,7 @@ call_flow_draw_message(ui_t *ui, call_flow_arrow_t *arrow, int cline)
     if (msg_has_sdp(msg) && setting_has_value(SETTING_CF_SDP_INFO, "full")) {
         medias = vector_iterator(msg->medias);
         while ((media = vector_iterator_next(&medias))) {
-            sprintf(mediastr, "%s %d (%s)",
+            snprintf(mediastr, sizeof(mediastr), "%s %d (%s)",
                     media->type,
                     media->address.port,
                     media_get_prefered_format(media));
@@ -712,9 +712,6 @@ call_flow_draw_rtp_stream(ui_t *ui, call_flow_arrow_t *arrow, int cline)
     if (cline > height + arrow->height)
         return 0;
 
-    // Get arrow text
-    sprintf(text, "RTP (%s) %d", stream_get_format(stream), stream_get_count(stream));
-
     // Get message data
     call = stream->media->msg->call;
 
@@ -830,6 +827,9 @@ call_flow_draw_rtp_stream(ui_t *ui, call_flow_arrow_t *arrow, int cline)
 
     // Check if displayed stream is active
     int active = stream_is_active(stream);
+
+    // Get arrow text
+    snprintf(text, sizeof(text), "RTP (%s) %d", stream_get_format(stream), stream_get_count(stream));
 
     // Clear the line
     mvwprintw(win, cline, startpos + 2, "%*s", distance, "");
