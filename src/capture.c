@@ -390,6 +390,12 @@ parse_packet(u_char *info, const struct pcap_pkthdr *header, const u_char *packe
 
     // Only interested in UDP packets
     if (pkt->proto == IPPROTO_UDP) {
+        // Check the whole UDP header was captured
+        if (size_payload < sizeof(struct udphdr)) {
+            packet_destroy(pkt);
+            return;
+        }
+
         // Get UDP header
         udp = (struct udphdr *)((u_char *)(data) + (size_capture - size_payload));
         udp_off = sizeof(struct udphdr);
@@ -434,6 +440,12 @@ parse_packet(u_char *info, const struct pcap_pkthdr *header, const u_char *packe
         }
 #endif
     } else if (pkt->proto == IPPROTO_TCP) {
+        // Check the whole TCP header was captured
+        if (size_payload < sizeof(struct tcphdr)) {
+            packet_destroy(pkt);
+            return;
+        }
+
         // Get TCP header
         tcp = (struct tcphdr *)((u_char *)(data) + (size_capture - size_payload));
         tcp_off = (tcp->th_off * 4);
@@ -626,6 +638,10 @@ capture_packet_reasm_ip(capture_info_t *capinfo, const struct pcap_pkthdr *heade
         return NULL;
 
     while (*size >= sizeof(struct ip)) {
+        // Check the captured frame holds the IP header we are about to read
+        if (header->caplen < link_hl + sizeof(struct ip))
+            return NULL;
+
         // Get IP header
         ip4 = (struct ip *) (packet + link_hl);
 
@@ -655,6 +671,20 @@ capture_packet_reasm_ip(capture_info_t *capinfo, const struct pcap_pkthdr *heade
                 ip_off = ntohs(ip4->ip_off);
                 ip_len = ntohs(ip4->ip_len);
 
+                // A header shorter than the fixed IPv4 header would never
+                // advance the IP-in-IP walk
+                if (ip_hl < sizeof(struct ip))
+                    return NULL;
+
+                // A total length shorter than the header would wrap the
+                // payload size
+                if (ip_len < ip_hl)
+                    return NULL;
+
+                // Check the captured frame holds the whole IPv4 header
+                if (header->caplen < link_hl + ip_hl)
+                    return NULL;
+
                 ip_frag = ip_off & (IP_MF | IP_OFFMASK);
                 ip_frag_off = (ip_frag) ? (ip_off & IP_OFFMASK) * 8 : 0;
                 ip_id = ntohs(ip4->ip_id);
@@ -665,6 +695,11 @@ capture_packet_reasm_ip(capture_info_t *capinfo, const struct pcap_pkthdr *heade
 #ifdef USE_IPV6
             case 6:
                 ip_hl = sizeof(struct ip6_hdr);
+
+                // Check the captured frame holds the whole IPv6 header
+                if (header->caplen < link_hl + ip_hl)
+                    return NULL;
+
                 ip_proto = ip6->ip6_nxt;
                 ip_len = ntohs(ip6->ip6_ctlun.ip6_un1.ip6_un1_plen) + ip_hl;
 
@@ -692,6 +727,10 @@ capture_packet_reasm_ip(capture_info_t *capinfo, const struct pcap_pkthdr *heade
 
         // Fixup VSS trailer in ethernet packets
         *caplen = link_hl + ip_len;
+
+        // IP length can not claim more data than the captured frame
+        if (*caplen > header->caplen)
+            *caplen = header->caplen;
 
         // Remove IP Header length from payload
         *size = *caplen - link_hl - ip_hl;
