@@ -1,3 +1,13 @@
+2026-12-16 Ivan Alonso <kaian@irontec.com>
+	* sngrep 1.10.1 released
+
+	* capture: support gzip pcap files on systems with funopen
+	* capture: validate IPv4 header and lengths in IP-in-IP walk
+	* rtp: avoid RTCP header length truncation in packet loop
+	* keybinding: reset the key count when unbinding a key
+	* keybinding: fix the key count of hppage and clearcallssoft
+	* ui: replace sprintf with snprintf in call flow display buffers
+
 2026-11-25 Ivan Alonso <kaian@irontec.com>
 	* sngrep 1.10.0 released
 
