@@ -557,8 +557,7 @@ rtp_check_packet(packet_t *packet)
     rtp_stream_t *reverse;
     u_char format = 0;
     u_char *payload;
-    uint32_t size, bsize;
-    uint16_t len;
+    uint32_t size, bsize, len;
     struct rtcp_hdr_generic hdr;
     struct rtcp_hdr_sr hdr_sr;
     struct rtcp_hdr_xr hdr_xr;
