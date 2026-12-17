@@ -86,7 +86,7 @@ address_is_local(address_t addr)
 #ifdef USE_IPV6
             case AF_INET6:
                 ip6addr = (struct sockaddr_in6 *) da->addr;
-                inet_ntop(AF_INET, &ip6addr->sin6_addr, ip, sizeof(ip));
+                inet_ntop(AF_INET6, &ip6addr->sin6_addr, ip, sizeof(ip));
                 break;
 #endif
             }
