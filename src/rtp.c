@@ -331,6 +331,17 @@ stream_create(sdp_media_t *media, address_t dst, int type)
     return stream;
 }
 
+void
+stream_destroyer(void *item)
+{
+    rtp_stream_t *stream = (rtp_stream_t *) item;
+    if (!item)
+        return;
+    // Remove all telephone events
+    vector_destroy_items(stream->events);
+    free(stream);
+}
+
 rtp_stream_t *
 stream_complete(rtp_stream_t *stream, address_t src)
 {

@@ -311,7 +311,7 @@ message( STATUS "" )
 enable_testing()            # "ctest" will run all tests
 add_custom_target( tests )  # "make tests" will build all tests
 
-foreach( i 001 002 003 004 005 006 007 008 009 010 011 013 014 015 016 017 018 )
+foreach( i 001 002 003 004 005 006 007 008 009 010 011 013 014 015 016 017 018 019 )
 	add_executable( test_${i} EXCLUDE_FROM_ALL tests/test_${i}.c )
 	if( i STREQUAL "007" )
 		target_sources( test_${i} PUBLIC src/vector.c src/util.c )
@@ -328,7 +328,7 @@ foreach( i 001 002 003 004 005 006 007 008 009 010 011 013 014 015 016 017 018 )
 			target_compile_definitions( test_${i} PRIVATE PCRE2_CODE_UNIT_WIDTH=8 )
 			target_link_libraries( test_${i} PkgConfig::LIBPCRE2 )
 		endif()
-	elseif( i STREQUAL "015" )
+	elseif( i STREQUAL "015" OR i STREQUAL "019" )
 		target_sources( test_${i} PUBLIC src/sip_call.c src/media.c src/rtp.c src/packet.c src/address.c src/vector.c src/util.c )
 		target_link_libraries( test_${i} pcap )
 		if( WITH_PCRE )

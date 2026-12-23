@@ -3,7 +3,7 @@ AUTOMAKE_OPTIONS=subdir-objects
 check_PROGRAMS=test-001 test-002 test-003 test-004 test-005
 check_PROGRAMS+=test-006 test-007 test-008 test-009 test-010
 check_PROGRAMS+=test-011 test-012 test-013 test-014 test-015 test-016
-check_PROGRAMS+=test-017 test-018
+check_PROGRAMS+=test-017 test-018 test-019
 
 test_001_SOURCES=test_001.c
 test_002_SOURCES=test_002.c
@@ -34,5 +34,6 @@ test_018_CFLAGS=
 if WITH_PCRE2
 test_018_CFLAGS+=$(PCRE2_CFLAGS)
 endif
+test_019_SOURCES=test_019.c ../src/sip_call.c ../src/media.c ../src/rtp.c ../src/packet.c ../src/address.c ../src/vector.c ../src/util.c
 
 TESTS = $(check_PROGRAMS)

@@ -105,6 +105,11 @@ packet_destroyer(void *packet)
 {
 }
 
+void
+stream_destroyer(void *item)
+{
+}
+
 bool
 addressport_equals(address_t addr1, address_t addr2)
 {
