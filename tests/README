@@ -14,6 +14,7 @@ doesn't crash. This checks are ultra-super-basic.
 - test_013: Unit test for the IPsec ESP NULL-encryption inner-transport decoder
 - test_014: Unit test for display filters and call state filtering
 - test_018: Unit test for removing keybindings
+- test_019: Unit test for telephone events of a call
 
 Sample capture files has been taken from wireshark Wiki:
 - https://wiki.wireshark.org/SampleCaptures

@@ -384,6 +384,16 @@ struct rtcp_blk_xr_voip
 rtp_stream_t *
 stream_create(sdp_media_t *media, address_t dst, int type);
 
+/**
+ * @brief Vector destroyer for stream items
+ *
+ * Deallocates the stream and its telephone events.
+ *
+ * @param item Stream pointer to be destroyed
+ */
+void
+stream_destroyer(void *item);
+
 rtp_stream_t *
 stream_complete(rtp_stream_t *stream, address_t src);
 
